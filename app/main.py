@@ -1,7 +1,6 @@
 from fastapi import FastAPI
 from app.database import engine, Base
 
-# Обязательно импортируем модели, чтобы SQLAlchemy знала о них
 from app.users import models as user_models
 from app.tasks import models as task_models
 from app.auth import models as auth_models
