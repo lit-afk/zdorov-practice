@@ -11,7 +11,7 @@ def register_user(user: UserCreate, db: Session = Depends(get_db)):
     db_user = service.get_user_by_email(db, email=user.email)
     if db_user:
         raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST, 
+            status_code=status.HTTP_409_CONFLICT, 
             detail="Пользователь с таким email уже существует"
         )
     
