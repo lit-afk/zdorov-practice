@@ -8,7 +8,7 @@ class AuthSession(Base):
 
     id = Column(Integer, primary_key=True, index=True)
     user_id = Column(Integer, ForeignKey("users.id"))
-    token = Column(String, unique=True, index=True, nullable=False)
+    token_hash = Column(String, unique=True, index=True, nullable=False) 
     expires_at = Column(DateTime, nullable=False)
 
     user = relationship("User", back_populates="sessions")
