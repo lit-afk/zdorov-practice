@@ -20,3 +20,9 @@ def create_user(db: Session, user: UserCreate):
     db.commit()
     db.refresh(db_user)
     return db_user
+
+def update_user_email(db: Session, user: User, new_email: str):
+    user.email = new_email
+    db.commit()
+    db.refresh(user)
+    return user

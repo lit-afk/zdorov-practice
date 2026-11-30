@@ -3,6 +3,8 @@ from sqlalchemy.orm import Session
 from app.database import get_db
 from app.auth.schemas import UserLogin, SessionResponse
 from app.auth import service
+from app.auth.dependencies import get_current_session
+from app.auth.models import AuthSession
 
 router = APIRouter(prefix="/api/auth", tags=["Auth"])
 
@@ -27,3 +29,16 @@ def login(user_data: UserLogin, response: Response, db: Session = Depends(get_db
     )
     
     return {"token": token}
+
+@router.post("/logout", status_code=status.HTTP_204_NO_CONTENT)
+def logout(
+    response: Response, 
+    db: Session = Depends(get_db), 
+    session: AuthSession = Depends(get_current_session)
+):
+    db.delete(session)
+    db.commit()
+    
+    response.delete_cookie("session_token")
+    
+    return None
