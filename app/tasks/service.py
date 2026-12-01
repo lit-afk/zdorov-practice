@@ -19,3 +19,14 @@ def get_tasks(db: Session, owner_id: int):
 
 def get_task(db: Session, task_id: int, owner_id: int):
     return db.query(Task).filter(Task.id == task_id, Task.owner_id == owner_id).first()
+
+def update_task(db: Session, task: Task, update_data: dict):
+    for key, value in update_data.items():
+        setattr(task, key, value)
+    db.commit()
+    db.refresh(task)
+    return task
+
+def delete_task(db: Session, task: Task):
+    db.delete(task)
+    db.commit()
