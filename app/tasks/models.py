@@ -9,8 +9,9 @@ class Task(Base):
     id = Column(Integer, primary_key=True, index=True)
     title = Column(String, nullable=False)
     description = Column(Text, nullable=True)
-    status = Column(String, default="todo") # todo, in_progress, done
-    owner_id = Column(Integer, ForeignKey("users.id"))
+    status = Column(String, default="todo") 
+    priority = Column(String, default="medium") 
     created_at = Column(DateTime, default=datetime.utcnow)
+    owner_id = Column(Integer, ForeignKey("users.id"))
 
     owner = relationship("User", back_populates="tasks")
