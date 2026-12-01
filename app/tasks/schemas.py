@@ -1,4 +1,4 @@
-from pydantic import BaseModel, ConfigDict, Field, model_validator 
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 from datetime import datetime
 from typing import Optional, Literal
 
@@ -26,7 +26,11 @@ class TaskResponse(BaseModel):
     status: str
     priority: str
     created_at: datetime
-    updated_at: datetime 
+    updated_at: datetime
     owner_id: int
 
     model_config = ConfigDict(from_attributes=True)
+
+class TaskListResponse(BaseModel):
+    items: list[TaskResponse]
+    total: int
